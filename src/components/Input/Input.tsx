@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes } from 'react'
+import { useId, type InputHTMLAttributes } from 'react'
 import './Input.css'
 
 type InputSize = 'sm' | 'md' | 'lg'
@@ -20,9 +20,12 @@ export function Input({
   disabled = false,
   className = '',
   id,
+  'aria-describedby': ariaDescribedBy,
+  'aria-invalid': ariaInvalid,
   ...props
 }: InputProps) {
-  const inputId = id || props.name
+  const generatedId = useId()
+  const inputId = id ?? generatedId
 
   const inputClasses = [
     'ui-input',
@@ -34,8 +37,19 @@ export function Input({
     .filter(Boolean)
     .join(' ')
 
+  const describedBy = [
+    ariaDescribedBy,
+    error ? `${inputId}-error` : helperText ? `${inputId}-helper` : '',
+  ]
+    .filter(Boolean)
+    .join(' ') || undefined
+
   return (
-    <div className={`ui-input-wrapper ${fullWidth ? 'ui-input-wrapper--full-width' : ''}`}>
+    <div
+      className={`ui-input-wrapper ${
+        fullWidth ? 'ui-input-wrapper--full-width' : ''
+      }`}
+    >
       {label && (
         <label className="ui-input__label" htmlFor={inputId}>
           {label}
@@ -43,14 +57,12 @@ export function Input({
       )}
 
       <input
+        {...props}
         id={inputId}
         className={inputClasses}
         disabled={disabled}
-        aria-invalid={Boolean(error)}
-        aria-describedby={
-          error ? `${inputId}-error` : helperText ? `${inputId}-helper` : undefined
-        }
-        {...props}
+        aria-invalid={error ? true : ariaInvalid}
+        aria-describedby={describedBy}
       />
 
       {error ? (

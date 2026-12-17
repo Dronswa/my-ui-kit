@@ -10,7 +10,7 @@
   gap: var(--spacing-2);
   cursor: pointer;
   font-size: var(--font-size-sm);
-  color: var(--color-gray-800);
+  color: var(--color-text);
   user-select: none;
 }
 
@@ -30,7 +30,7 @@
   padding: 2px;
   flex-shrink: 0;
   border-radius: var(--radius-full);
-  background-color: var(--color-gray-300);
+  background-color: var(--color-border-strong);
   transition: background-color var(--transition-fast);
 }
 
@@ -62,14 +62,14 @@
 }
 
 .ui-switch__label--disabled {
-  color: var(--color-gray-400);
+  color: var(--color-text-muted);
   cursor: not-allowed;
 }
 
 .ui-switch__helper {
   padding-left: 48px;
   font-size: var(--font-size-xs);
-  color: var(--color-gray-500);
+  color: var(--color-text-secondary);
 }
 
 @media (prefers-reduced-motion: reduce) {

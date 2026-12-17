@@ -1,0 +1,114 @@
+.ui-tooltip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+}
+
+/* Tooltip content */
+
+.ui-tooltip__content {
+  position: absolute;
+  z-index: 100;
+  width: max-content;
+  max-width: 240px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background-color: var(--color-tooltip-background);
+  color: var(--color-tooltip-text);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: center;
+  white-space: normal;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    opacity 150ms ease,
+    visibility 150ms ease;
+}
+
+/* Show on hover and keyboard focus */
+
+.ui-tooltip:hover .ui-tooltip__content,
+.ui-tooltip:focus-within .ui-tooltip__content {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Positions */
+
+.ui-tooltip--top .ui-tooltip__content {
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.ui-tooltip--bottom .ui-tooltip__content {
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.ui-tooltip--left .ui-tooltip__content {
+  top: 50%;
+  right: calc(100% + 8px);
+  transform: translateY(-50%);
+}
+
+.ui-tooltip--right .ui-tooltip__content {
+  top: 50%;
+  left: calc(100% + 8px);
+  transform: translateY(-50%);
+}
+
+/* Arrow */
+
+.ui-tooltip__content::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+}
+
+.ui-tooltip--top .ui-tooltip__content::after {
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-top-color: var(--color-tooltip-background);
+}
+
+.ui-tooltip--bottom .ui-tooltip__content::after {
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-bottom-color: var(--color-tooltip-background);
+}
+
+.ui-tooltip--left .ui-tooltip__content::after {
+  top: 50%;
+  left: 100%;
+  transform: translateY(-50%);
+  border-left-color: var(--color-tooltip-background);
+}
+
+.ui-tooltip--right .ui-tooltip__content::after {
+  top: 50%;
+  right: 100%;
+  transform: translateY(-50%);
+  border-right-color: var(--color-tooltip-background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-tooltip__content {
+    transition: none;
+  }
+}
+
+.ui-tooltip:focus-within .ui-tooltip__content {
+  visibility: visible;
+}

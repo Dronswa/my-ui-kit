@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes } from 'react'
+import { useId, type InputHTMLAttributes } from 'react'
 import './Switch.css'
 
 interface SwitchProps
@@ -13,9 +13,19 @@ export function Switch({
   disabled = false,
   className = '',
   id,
+  'aria-describedby': ariaDescribedBy,
   ...props
 }: SwitchProps) {
-  const switchId = id || props.name
+  const generatedId = useId()
+  const switchId = id ?? generatedId
+  const helperId = `${switchId}-helper`
+
+  const describedBy = [
+    ariaDescribedBy,
+    helperText ? helperId : '',
+  ]
+    .filter(Boolean)
+    .join(' ') || undefined
 
   return (
     <div className={`ui-switch ${className}`}>
@@ -32,6 +42,7 @@ export function Switch({
           role="switch"
           className="ui-switch__input"
           disabled={disabled}
+          aria-describedby={describedBy}
         />
 
         <span className="ui-switch__track" aria-hidden="true">
@@ -42,7 +53,7 @@ export function Switch({
       </label>
 
       {helperText && (
-        <span className="ui-switch__helper">
+        <span id={helperId} className="ui-switch__helper">
           {helperText}
         </span>
       )}

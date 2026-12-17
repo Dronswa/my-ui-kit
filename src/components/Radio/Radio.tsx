@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes } from 'react'
+import { useId, type InputHTMLAttributes } from 'react'
 import './Radio.css'
 
 interface RadioProps
@@ -13,9 +13,19 @@ export function Radio({
   disabled = false,
   className = '',
   id,
+  'aria-describedby': ariaDescribedBy,
   ...props
 }: RadioProps) {
-  const radioId = id || props.name
+  const generatedId = useId()
+  const radioId = id ?? generatedId
+  const helperId = `${radioId}-helper`
+
+  const describedBy = [
+    ariaDescribedBy,
+    helperText ? helperId : '',
+  ]
+    .filter(Boolean)
+    .join(' ') || undefined
 
   return (
     <div className={`ui-radio ${className}`}>
@@ -31,13 +41,14 @@ export function Radio({
           type="radio"
           className="ui-radio__input"
           disabled={disabled}
+          aria-describedby={describedBy}
         />
 
         {label && <span>{label}</span>}
       </label>
 
       {helperText && (
-        <span className="ui-radio__helper">
+        <span id={helperId} className="ui-radio__helper">
           {helperText}
         </span>
       )}

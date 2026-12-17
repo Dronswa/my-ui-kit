@@ -1,0 +1,96 @@
+.ui-tabs {
+  width: 100%;
+}
+
+/* Tab list */
+
+.ui-tabs__list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Tab button */
+
+.ui-tabs__tab {
+  position: relative;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.ui-tabs__tab:hover:not(:disabled) {
+  color: var(--color-text);
+}
+
+.ui-tabs__tab:disabled {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.ui-tabs__tab:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Line variant */
+
+.ui-tabs--line .ui-tabs__list {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ui-tabs--line .ui-tabs__tab {
+  border-radius: 0;
+}
+
+.ui-tabs--line .ui-tabs__tab--active {
+  color: var(--color-primary);
+}
+
+.ui-tabs--line .ui-tabs__tab--active::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--color-primary);
+  content: '';
+}
+
+/* Enclosed variant */
+
+.ui-tabs--enclosed .ui-tabs__list {
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--color-surface-muted);
+}
+
+.ui-tabs--enclosed .ui-tabs__tab--active {
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Panel */
+
+.ui-tabs__panel {
+  padding: 20px 0;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+.ui-tabs__panel:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}

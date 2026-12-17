@@ -11,31 +11,36 @@
 }
 
 /* Default */
+
 .ui-badge--default {
-  color: var(--color-gray-700);
-  background-color: var(--color-gray-100);
+  color: var(--color-text);
+  background-color: var(--color-surface-muted);
 }
 
 /* Success */
+
 .ui-badge--success {
-  color: #166534;
-  background-color: #dcfce7;
+  color: var(--color-success-text);
+  background-color: var(--color-success-surface);
 }
 
 /* Warning */
+
 .ui-badge--warning {
-  color: #92400e;
-  background-color: #fef3c7;
+  color: var(--color-warning-text);
+  background-color: var(--color-warning-surface);
 }
 
 /* Danger */
+
 .ui-badge--danger {
-  color: #991b1b;
-  background-color: #fee2e2;
+  color: var(--color-danger);
+  background-color: var(--color-danger-surface);
 }
 
 /* Info */
+
 .ui-badge--info {
-  color: #1e40af;
-  background-color: #dbeafe;
+  color: var(--color-info-text);
+  background-color: var(--color-info-surface);
 }

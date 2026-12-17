@@ -1,0 +1,114 @@
+.ui-accordion {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.ui-accordion__item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ui-accordion__heading {
+  margin: 0;
+}
+
+.ui-accordion__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.ui-accordion__trigger:hover:not(:disabled) {
+  color: var(--color-primary);
+}
+
+.ui-accordion__trigger:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.ui-accordion__title {
+  flex: 1;
+}
+
+.ui-accordion__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.ui-accordion__panel {
+  animation: accordion-open 180ms ease;
+}
+
+.ui-accordion__content {
+  padding: 0 32px 16px 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+.ui-accordion__item--disabled .ui-accordion__trigger {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.ui-accordion__item--disabled .ui-accordion__icon {
+  color: var(--color-text-muted);
+}
+
+/* Bordered variant */
+
+.ui-accordion--bordered {
+  gap: 8px;
+}
+
+.ui-accordion--bordered .ui-accordion__item {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.ui-accordion--bordered .ui-accordion__trigger {
+  padding: 16px;
+}
+
+.ui-accordion--bordered .ui-accordion__content {
+  padding: 0 16px 16px;
+}
+
+@keyframes accordion-open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-accordion__panel {
+    animation: none;
+  }
+}

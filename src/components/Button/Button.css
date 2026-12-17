@@ -3,13 +3,10 @@
   align-items: center;
   justify-content: center;
   gap: var(--spacing-2);
-
   border: 1px solid transparent;
   border-radius: var(--radius-md);
-
   font-weight: var(--font-weight-semibold);
   cursor: pointer;
-
   transition:
     background var(--transition-fast),
     color var(--transition-fast),
@@ -49,12 +46,12 @@
 }
 
 .ui-button--secondary {
-  background: var(--color-gray-100);
-  color: var(--color-gray-900);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
 }
 
 .ui-button--secondary:hover:not(:disabled) {
-  background: var(--color-gray-200);
+  background: var(--color-border);
 }
 
 .ui-button--outline {
@@ -64,7 +61,7 @@
 }
 
 .ui-button--outline:hover:not(:disabled) {
-  background: var(--color-gray-100);
+  background: var(--color-surface-muted);
 }
 
 .ui-button--ghost {
@@ -73,13 +70,13 @@
 }
 
 .ui-button--ghost:hover:not(:disabled) {
-  background: var(--color-gray-100);
+  background: var(--color-surface-muted);
 }
 
 /* States */
 
 .ui-button:focus-visible {
-  outline: 3px solid rgb(99 102 241 / 30%);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
 
@@ -115,6 +112,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ui-button__spinner {
-    animation-duration: 1.5s;
+    animation: none;
   }
 }

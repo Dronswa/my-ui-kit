@@ -1,7 +1,7 @@
 /* Base */
 
 .ui-card {
-  background: var(--color-white);
+  background: var(--color-surface);
   border-radius: var(--radius-lg);
   transition:
     box-shadow var(--transition-normal),
@@ -11,16 +11,16 @@
 /* Variants */
 
 .ui-card--default {
-  background: var(--color-white);
+  background: var(--color-surface);
 }
 
 .ui-card--outlined {
-  background: var(--color-white);
-  border: 1px solid var(--color-gray-200);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
 }
 
 .ui-card--elevated {
-  background: var(--color-white);
+  background: var(--color-surface);
   box-shadow: var(--shadow-md);
 }
 
@@ -45,7 +45,7 @@
 /* Border */
 
 .ui-card--border {
-  border: 1px solid var(--color-gray-200);
+  border: 1px solid var(--color-border);
 }
 
 /* Shadow */

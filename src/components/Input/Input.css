@@ -13,7 +13,7 @@
 /* Label */
 
 .ui-input__label {
-  color: var(--color-gray-800);
+  color: var(--color-text);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
 }
@@ -22,10 +22,10 @@
 
 .ui-input {
   width: 100%;
-  border: 1px solid var(--color-gray-300);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
-  background: var(--color-white);
-  color: var(--color-gray-900);
+  background: var(--color-surface);
+  color: var(--color-text);
 
   outline: none;
 
@@ -35,7 +35,7 @@
 }
 
 .ui-input::placeholder {
-  color: var(--color-gray-400);
+  color: var(--color-text-muted);
 }
 
 /* Sizes */
@@ -61,7 +61,7 @@
 /* Focus */
 
 .ui-input:focus {
-  border-color: var(--color-primary);
+  border-color: var(--color-focus);
   box-shadow: 0 0 0 3px rgb(99 102 241 / 15%);
 }
 
@@ -79,15 +79,15 @@
 /* Disabled */
 
 .ui-input:disabled {
-  background: var(--color-gray-100);
-  color: var(--color-gray-400);
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
   cursor: not-allowed;
 }
 
 /* Helper text */
 
 .ui-input__helper {
-  color: var(--color-gray-500);
+  color: var(--color-text-secondary);
   font-size: var(--font-size-xs);
 }
 

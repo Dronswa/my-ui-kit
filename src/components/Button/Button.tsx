@@ -20,6 +20,7 @@ export function Button({
   disabled = false,
   className = '',
   children,
+  'aria-busy': ariaBusy,
   ...props
 }: ButtonProps) {
   const buttonClasses = [
@@ -38,6 +39,7 @@ export function Button({
       type={type}
       className={buttonClasses}
       disabled={disabled || loading}
+      aria-busy={loading || ariaBusy}
       {...props}
     >
       {loading ? (
